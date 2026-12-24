@@ -13,7 +13,7 @@
   h1{font-size:19px;margin:0 16px 0 0}
   header p{margin:0;color:var(--dim)}
   a{color:var(--pick)}
-  main{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100vh - 50px);min-height:520px;border-top:1px solid var(--rule)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100vh - 95px);min-height:520px;border-top:1px solid var(--rule)}
   .left{display:flex;flex-direction:column;min-width:0;min-height:0}
   #stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f7f9fa 0%,#dde3e8 60%,#c2cad1 100%)}
   #view{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -47,12 +47,19 @@
     main{display:block;height:auto;min-height:0} #stage{flex:none;height:56vh;min-height:320px} aside{border-left:0;overflow:visible}
     header p{font-size:13px} #step{min-height:0} .row label input[type=range]{width:130px} button{padding:9px 12px} #list button{padding:8px} .views button{padding:6px 9px}
   }
+  /* links between the pages of this site; not printed */
+  .gobar{background:#1b2128;padding:7px 12px 1px;font:14px/1.3 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
+  .gobar a{display:inline-block;margin:0 6px 6px 0;padding:6px 11px;border:1px solid #56616b;border-radius:4px;color:#f2f5f7;text-decoration:none}
+  .gobar a:hover,.gobar a:focus{background:#39434c}
+  .gobar a[aria-current]{background:#f2f5f7;color:#1b2128;border-color:#f2f5f7;font-weight:600}
+  @media print{.gobar{display:none}}
 </style>
 </head>
 <body>
+<nav class="gobar" aria-label="Pages of this site"><a href="../index.html">Home</a><a href="../simulator/hydraulic-bottle-jack.html">Simulator and circuit</a><a href="bottle-jack-3d.html" aria-current="page">3D model</a><a href="../lab/bottle-jack-lab-handout.html">Lab handout</a><a href="../lab/bottle-jack-in-class-exercise.html">Exercise</a><a href="https://alibulentkoc.github.io/hydraulic-power-ag-machines/ch03-bottle-jack/index.html">Textbook: Chapter 3</a></nav>
 <header>
   <h1>Hydraulic Bottle Jack in 3D</h1>
-  <p>Dr. Ali Bulent Koc, Clemson University &nbsp;|&nbsp; <a href="hydraulic-bottle-jack.html">Section view and circuit</a> &nbsp;|&nbsp; <a href="../index.html">All materials</a></p>
+  <p>Dr. Ali Bulent Koc, Clemson University</p>
 </header>
 <main>
   <div class="left">
