@@ -59,7 +59,8 @@
     font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:.14em;
     text-transform:uppercase;margin:0;
   }
-  .brand p{margin:3px 0 0;color:var(--ink-dim);font-size:12.5px;max-width:62ch}
+  .brand p{margin:3px 0 0;color:var(--ink-dim);font-size:12.5px}
+  .brand p.by{color:var(--ink)}
   .unitsw{display:flex;border:1px solid var(--rule-2);border-radius:3px;overflow:hidden}
   .unitsw button{
     font-family:var(--mono);font-size:11px;letter-spacing:.1em;padding:6px 12px;
@@ -68,8 +69,19 @@
   .unitsw button[aria-pressed="true"]{background:var(--rule);color:var(--ink)}
 
   /* ---------- layout ---------- */
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 356px;gap:16px;align-items:start}
-  @media (max-width:1080px){ .layout{grid-template-columns:minmax(0,1fr)} }
+  .layout{display:block}
+  /* The section view and the circuit stand side by side on a wide screen. Their
+     width is tied to the window height, so both are visible without scrolling. */
+  .views{display:flex;justify-content:center;background:var(--sheet)}
+  .views .sheet{flex:1 1 50%;min-width:0;max-width:calc((100vh - 268px) * 1.368);min-width:0}
+  .views .sheet + .sheet{border-left:1px solid var(--sheet-line)}
+  @media (max-width:1000px){
+    .views{display:block}
+    .views .sheet{max-width:none;overflow-x:auto}
+    .views .sheet + .sheet{border-left:0;border-top:1px solid var(--sheet-line)}
+    svg#ckt{min-width:560px}
+  }
+  @media (min-width:1001px) and (max-height:640px){ .views .sheet{max-width:500px} }
 
   .card{background:var(--bench-2);border:1px solid var(--rule);border-radius:4px}
   .card h2{
@@ -101,6 +113,20 @@
 
   .sheet{background:var(--sheet);position:relative}
   svg#jack{display:block;width:100%;height:auto;touch-action:none}
+  svg#ckt{display:block;width:100%;height:auto}
+  .viewname{position:absolute;left:10px;top:7px;font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.08em;color:#4a5660;text-transform:uppercase;pointer-events:none}
+  .safety{margin:0;padding:9px 12px;border-top:1px solid var(--rule);font-size:13px;color:#f3c4c1;
+    border-left:4px solid var(--stop)}
+  .safety b{color:#ffffff}
+  .guide{margin-top:12px}
+  .guide ol{margin:0;padding-left:22px}
+  .guide li{margin-bottom:12px;font-size:14px}
+  .guide li:last-child{margin-bottom:0}
+  .guide b{color:var(--ink)}
+  .guide details{margin-top:4px;color:var(--ink-dim)}
+  .guide summary{cursor:pointer;color:var(--oil-high)}
+  .guide .intro{margin:0 0 12px;color:var(--ink-dim)}
   .notscale{
     position:absolute;right:10px;bottom:8px;font-family:var(--mono);font-size:9.5px;
     letter-spacing:.1em;color:#7e8b96;text-transform:uppercase;pointer-events:none;
@@ -139,8 +165,9 @@
   button.act:disabled{opacity:.4;cursor:not-allowed}
 
   /* ---------- panel ---------- */
-  .panel{display:flex;flex-direction:column}
-  .panel > * + *{margin-top:12px}
+  .panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin-top:12px}
+  .panel > div > * + *{margin-top:12px}
+  @media (max-width:1000px){ .panel{grid-template-columns:minmax(0,1fr)} }
   .grp{margin-bottom:14px}
   .grp:last-child{margin-bottom:0}
   .grp h3{
@@ -197,6 +224,7 @@
     <div class="brand">
       <h1>Hydraulic Bottle Jack</h1>
       <p>Interactive cross section. Every motion on the drawing is computed from oil volume conservation, so the ram only rises by the volume the pump actually delivers.</p>
+      <p class="by">Dr. Ali Bulent Koc, Clemson University</p>
     </div>
     <div class="unitsw" role="group" aria-label="Unit system">
       <button id="uSI" aria-pressed="true">SI: mm, N, MPa</button>
@@ -218,11 +246,27 @@
         </div>
       </div>
 
+      <div class="views">
       <div class="sheet">
         <svg id="jack" viewBox="0 0 780 570" role="img"
              aria-label="Cross section of a hydraulic bottle jack showing reservoir, pump cylinder, check valves and main ram"></svg>
+        <div class="viewname">Section view</div>
         <div class="notscale">Schematic - not to scale</div>
       </div>
+      <div class="sheet">
+        <svg id="ckt" viewBox="0 0 780 570" role="img"
+             aria-label="Circuit diagram of the bottle jack. The pump plunger draws oil from the reservoir through the inlet check valve and delivers it through the delivery check valve to the lifting cylinder. A release valve and an overload relief valve each connect the lifting cylinder to the reservoir. The diagram moves with the section view."></svg>
+        <div class="viewname">The same jack as a circuit</div>
+      </div>
+      </div>
+      <div class="controls">
+        <button class="act" id="bOnce">Pump once</button>
+        <button class="act" id="bAuto" aria-pressed="false">Auto pump</button>
+        <button class="act" id="bPause">Pause</button>
+        <button class="act danger" id="bRel" aria-pressed="false">Release valve: closed</button>
+        <button class="act" id="bReset">Reset</button>
+      </div>
+      <p class="safety"><b>Safety:</b> Never work under a load that is held only by a jack. Support the load with jack stands first. Open a release valve slowly, because the load drives the descent.</p>
 
       <div class="legend">
         <span><i class="sw" style="background:#f5c231"></i>Reservoir oil (low pressure). The bottle is annular, so the two yellow columns are one connected volume at one level.</span>
@@ -248,18 +292,34 @@
         </div>
       </div>
 
-      <div class="controls">
-        <button class="act" id="bOnce">Pump once</button>
-        <button class="act" id="bAuto" aria-pressed="false">Auto pump</button>
-        <button class="act" id="bPause">Pause</button>
-        <button class="act danger" id="bRel" aria-pressed="false">Release valve: closed</button>
-        <button class="act" id="bReset">Reset</button>
+    </section>
+
+    <!-- ============ SELF-PACED GUIDE ============ -->
+    <section class="card guide">
+      <h2>Learn it by yourself: six steps</h2>
+      <div class="body">
+        <p class="intro">Do the steps in order. Say your answer first, and then open the answer. The numbers are for the default jack in SI units.</p>
+        <ol>
+          <li><b>Follow the oil.</b> Select Pump once and watch the two check valves in both views. Which one opens when the handle goes up?
+            <details><summary>Answer</summary>The inlet check valve. The rising plunger makes the pump chamber larger, and oil from the reservoir enters. When the handle goes down, the inlet valve closes and the delivery check valve opens. The oil then goes under the ram.</details></li>
+          <li><b>Hold the load.</b> Pump a few times and stop. Nobody pushes the handle now. What holds the load?
+            <details><summary>Answer</summary>The oil trapped under the ram. The delivery check valve and the release valve are both closed, so the oil has no path out.</details></li>
+          <li><b>Change the pump.</b> Restore the defaults. Change the pump cylinder bore d_p from 8 mm to 16 mm. Predict the lift per stroke and the hand force, and then read them in Live values.
+            <details><summary>Answer</summary>Both become four times larger, because the plunger area is four times larger. The ram rises 3.2 mm per stroke and not 0.8 mm. The hand force is approximately 80 N and not 20 N. You gain distance and pay with force.</details></li>
+          <li><b>Change the lever.</b> Restore the defaults. Change the distance from the pivot to the hand b from 350 mm to 700 mm. What happens to the hand force and to the lift per stroke?
+            <details><summary>Answer</summary>The hand force becomes one half. The lift per stroke does not change, because the plunger moves the same volume of oil. The hand travels twice the distance.</details></li>
+          <li><b>Lower the load.</b> Pump a few times, and then open the release valve. What pushes the oil back to the reservoir?
+            <details><summary>Answer</summary>The load. The release valve only opens the path. On a real jack, open it slowly to control the descent.</details></li>
+          <li><b>Read the circuit.</b> Find the pump, the two check valves, the ram, the release valve and the reservoir in both views. The circuit shows three reservoir symbols. How many reservoirs does the jack have?
+            <details><summary>Answer</summary>One. A circuit diagram repeats the reservoir symbol so that the lines stay short. The overload relief valve is shown only in the circuit. It opens when the ram is at the end of its stroke and you continue to pump.</details></li>
+        </ol>
       </div>
     </section>
 
     <!-- ============ PANEL ============ -->
     <aside class="panel">
 
+      <div>
       <section class="card">
         <h2>Dimensions</h2>
         <div class="body">
@@ -278,7 +338,8 @@
           <div class="alert" id="alert"></div>
         </div>
       </section>
-
+      </div>
+      <div>
       <section class="card">
         <h2>Live values</h2>
         <div class="body">
@@ -286,6 +347,22 @@
         </div>
       </section>
 
+      <section class="card">
+        <h2>Governing relationships</h2>
+        <div class="body">
+          <div class="eqs">
+            A = pi * D^2 / 4<br>
+            P = W / A_r<br>
+            V_p = A_p * s_p<br>
+            A_p * s_p = A_r * h<br>
+            <b>h = s_p * (A_p / A_r)</b><br>
+            MA = b / a
+          </div>
+          <p class="note">Force is multiplied by the area ratio and distance is divided by it. Watch the ram rise per stroke shrink as you enlarge the ram: that is the same trade, seen as motion.</p>
+        </div>
+      </section>
+      </div>
+      <div>
       <section class="card">
         <h2>Laboratory calculations</h2>
         <div class="body">
@@ -304,21 +381,7 @@
              when s_p, a and theta agree with each other and something else when they do not.</p>
         </div>
       </section>
-
-      <section class="card">
-        <h2>Governing relationships</h2>
-        <div class="body">
-          <div class="eqs">
-            A = pi * D^2 / 4<br>
-            P = W / A_r<br>
-            V_p = A_p * s_p<br>
-            A_p * s_p = A_r * h<br>
-            <b>h = s_p * (A_p / A_r)</b><br>
-            MA = b / a
-          </div>
-          <p class="note">Force is multiplied by the area ratio and distance is divided by it. Watch the ram rise per stroke shrink as you enlarge the ram: that is the same trade, seen as motion.</p>
-        </div>
-      </section>
+      </div>
 
     </aside>
   </div>
@@ -598,7 +661,7 @@ function step(dt){
 
   sim.ram = clamp(sim.ram, 0, dims.ramStrokeMax);
   sim.hpP = (sim.ram > 1e-6 || sim.mode==="DELIVERY") && !sim.releaseOpen ? D.Phold : 0;
-  if(sim.mode==="MAX_EXTENSION") sim.hpP = D.Phold;
+  if(sim.mode==="MAX_EXTENSION") sim.hpP = sim.pumpP;   // ram on its stop: pressure rises to the relief valve setting
   sim.t += dt;
 }
 
@@ -607,17 +670,17 @@ function stateCopy(){
   const D = derived(dims);
   switch(sim.mode){
     case "SUCTION": return ["SUCTION STROKE","var(--oil-low)",
-      "Pump piston is rising. Chamber pressure falls below the reservoir, so the inlet check ball lifts and oil is drawn into the pump. The outlet ball stays seated."];
+      "Pump piston is rising. Chamber pressure falls below the reservoir, so the inlet check ball lifts and oil is drawn into the pump. The delivery check ball stays seated."];
     case "COMPRESSION": return ["COMPRESSION","var(--warn)",
-      "Piston is descending against trapped oil. Pressure is climbing toward " + fmt(D.Phold,2) + " MPa; the outlet ball has not cracked open yet."];
+      "Piston is descending against trapped oil. Pressure is climbing toward " + U.press(D.Phold) + ". The delivery check ball has not opened yet."];
     case "DELIVERY": return ["PRESSURE STROKE","var(--oil-high)",
-      "Pump pressure exceeds the lifting chamber, so the outlet ball is off its seat and oil is displaced under the ram. Inlet is sealed by that same pressure."];
+      "Pump pressure exceeds the lifting chamber, so the delivery check ball is off its seat and oil is displaced under the ram. Inlet is sealed by that same pressure."];
     case "HOLD": return ["HOLDING","var(--ink-dim)",
       "Both check valves are seated and the release valve is closed. The trapped column of oil carries the load with no pump effort."];
     case "RELEASE": return ["RELEASE","var(--stop)",
       "Release valve is open. The load pushes oil out of the lifting chamber and back to the reservoir, and the ram descends."];
     case "MAX_EXTENSION": return ["MAX EXTENSION","var(--stop)",
-      "Ram is at the end of its " + fmt(dims.ramStrokeMax,0) + " mm stroke. Further pumping cannot deliver oil, so the relief path returns it to the reservoir."];
+      "Ram is at the end of its " + U.len(dims.ramStrokeMax) + " stroke. Further pumping cannot deliver oil, so the pressure rises until the overload relief valve opens and returns the oil to the reservoir."];
     default: return ["IDLE","var(--ink-dim)",
       "Ready. Drag the red handle, or use Pump once."];
   }
@@ -1271,6 +1334,83 @@ const U = {
   speed:v=> usUnits ? fmt(v/25.4,4)+" in/s"    : fmt(v,3)+" mm/s"
 };
 
+/* ------------------------------------------------------------
+   Circuit diagram, in the style of ISO 1219-1. Drawn from the same
+   state as the section view, so a valve that is open in one view is
+   open in the other. It contains no physics.
+   ------------------------------------------------------------ */
+const CKT = document.getElementById("ckt");
+let cktKey = "";
+function updateCircuit(){
+  const D = derived(dims), LOW="#f5c231", HIGH="#2fd98a", INK="#24292f";
+  const K=' stroke="'+INK+'" stroke-width="2" fill="none" stroke-linejoin="round"';
+  const fIn = sim.flowPath==="inlet", fOut = sim.flowPath==="outlet",
+        fRel = sim.flowPath==="release", fOv = sim.flowPath==="relief";
+  const u = D.thetaMax>0 ? Math.sin(sim.theta)/Math.sin(D.thetaMax) : 0;
+  const h = dims.ramStrokeMax>0 ? sim.ram/dims.ramStrokeMax : 0;
+  const off = (sim.flowPath && !sim.paused) ? Math.round(sim.t*60)%14 : 0;
+  const key=[u.toFixed(3),h.toFixed(3),sim.mode,sim.flowPath,sim.releaseOpen,off,usUnits,sim.hpP.toFixed(3),dims.load>0].join("|");
+  if(key===cktKey) return;
+  cktKey=key;
+  const pc = (sim.mode==="DELIVERY"||sim.mode==="COMPRESSION"||fOv) ? HIGH : LOW;
+  const rc = (sim.hpP>0||fRel) ? HIGH : "#1a9c62";   // dark green: lifting oil without pressure, as in the section
+  const txt=(x,y,t,a,x2)=>'<text x="'+x+'" y="'+y+'" font-size="15" text-anchor="'+(a||"start")+'"'+(x2||' fill="'+INK+'"')+'>'+t+'</text>';
+  const band=(pts,c,flow)=>{
+    const d="M"+pts.map(p=>p[0]+","+p[1]).join(" L");
+    let o='<path d="'+d+'" stroke="'+c+'" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(flow) o+='<path d="'+d+'" stroke="#1b2128" stroke-width="4" fill="none" stroke-dasharray="7 7" stroke-dashoffset="'+(-off)+'"/>';
+    return o;
+  };
+  // The parts stand at the same places and heights as in the section view of the
+  // default jack: ram at x = 232, handle pivot at 372, pump at 442, base at 452.
+  // They stay there when the dimensions change, and move by the same fractions.
+  const X=232, XP=442, PV=372, YV=340, YL=474;
+  const s=0.5714*u, c=Math.sqrt(1-s*s);
+  const xPin=PV+70*c, yPin=YV-70*s, xH=PV+182*c, yH=YV-182*s;
+  const yP=433-40*u, yR=436-110*h, yT=yR-196;
+  const n1=v=>v.toFixed(1);
+  let g='<g font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif">';
+  g+=band([[XP,540],[XP,522]],LOW,fIn);
+  g+=fOut||fOv ? band([[XP,488],[XP,YL]],pc,false)+band([[XP,452],[XP,YL],[379,YL]],pc,true)
+               : band([[XP,YL],[379,YL]],pc,false)+band([[XP,488],[XP,YL],[XP,452]],pc,fIn);
+  g+=band([[285,YL],[285,488]],rc,false)+band([[X,YL],[150,YL],[150,486]],rc,fOv);
+  g+=band([[345,YL],[X,YL]],rc,fOut||fOv)+band([[X,YL],[X,452]],rc,fOut);
+  if(fRel) g+=band([[X,452],[X,YL],[285,YL],[285,488]],rc,true);
+  g+=band([[285,518],[285,540]],LOW,fRel)+band([[150,522],[150,540]],LOW,fOv);
+  g+='<rect x="423" y="'+n1(yP)+'" width="38" height="'+n1(451-yP)+'" fill="'+pc+'"/>'+
+     '<rect x="193" y="'+n1(yR)+'" width="78" height="'+n1(451-yR)+'" fill="'+rc+'"/>';
+  g+='<path d="M442,540 V522 M442,488 V452 M442,474 H379 M345,474 H150 V486 M232,474 V452 M285,474 V488 M285,518 V540 M150,522 V540"'+K+'/>';
+  g+='<path d="M424,534 v12 h36 v-12 M267,534 v12 h36 v-12 M132,534 v12 h36 v-12"'+K+'/>';
+  // check valves: the point of the V is at the inlet, and an open ball stands off its seat
+  const ks=fIn?7:0, kd=(fOut||fOv)?7:0;
+  g+='<path d="M428,488 L442,522 L456,488"'+K+'/><circle cx="442" cy="'+(500-ks)+'" r="8" fill="#d9a441" stroke="'+INK+'" stroke-width="2"/>';
+  g+='<path d="M345,460 L379,474 L345,488"'+K+'/><circle cx="'+(357-kd)+'" cy="474" r="8" fill="#d9a441" stroke="'+INK+'" stroke-width="2"/>';
+  // pump plunger, link and hand lever
+  g+='<rect x="422" y="359" width="40" height="93"'+K+'/><path d="M422,'+n1(yP)+' H462" stroke="'+INK+'" stroke-width="5"/><path d="M442,'+n1(yP)+' L'+n1(xPin)+','+n1(yPin)+'"'+K+'/>';
+  g+='<path d="M'+PV+','+YV+' V360 M358,360 H386"'+K+'/>';
+  g+='<path d="M'+PV+','+YV+' L'+n1(xH)+','+n1(yH)+'" stroke="#d43b33" stroke-width="5" stroke-linecap="round"/><path d="M'+n1(PV+140*c)+','+n1(YV-140*s)+' L'+n1(xH)+','+n1(yH)+'" stroke="#8f231d" stroke-width="9" stroke-linecap="round"/>';
+  g+='<circle cx="'+PV+'" cy="'+YV+'" r="5" fill="'+INK+'"/><circle cx="'+n1(xPin)+'" cy="'+n1(yPin)+'" r="4.5" fill="#ffffff" stroke="'+INK+'" stroke-width="2"/>';
+  // ram and load
+  g+='<rect x="192" y="298" width="80" height="154"'+K+'/><path d="M192,'+n1(yR)+' H272" stroke="'+INK+'" stroke-width="5"/><path d="M232,'+n1(yR)+' V'+n1(yT)+'" stroke="'+INK+'" stroke-width="8"/>';
+  if(dims.load>0) g+='<rect x="194" y="'+n1(yT-28)+'" width="76" height="28" fill="#39434a" stroke="'+INK+'" stroke-width="2"/>'+txt(232,n1(yT-9),"Load","middle",' fill="#ffffff"');
+  // release valve: filled = closed
+  g+='<path d="M273,488 h24 l-24,30 h24 z" fill="'+(sim.releaseOpen?"#ffffff":"#57606a")+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/><path d="M285,503 H309 M309,494 V512"'+K+'/>';
+  // overload relief valve: the arrow moves in line with the ports when it opens
+  const ax=fOv?150:140;
+  g+='<rect x="130" y="486" width="40" height="36" fill="#ffffff" stroke="'+INK+'" stroke-width="2"/><path d="M'+ax+',490 V510"'+K+'/><path d="M'+ax+',518 l-5,-10 h10 z" fill="'+INK+'"/>';
+  g+='<path d="M170,504 l4,-8 l7,16 l7,-16 l7,16 l4,-8"'+K+'/><path d="M150,474 H114 V504 H130" stroke="'+INK+'" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+  g+='<circle cx="442" cy="474" r="4" fill="'+INK+'"/><circle cx="232" cy="474" r="4" fill="'+INK+'"/><circle cx="285" cy="474" r="4" fill="'+INK+'"/><circle cx="150" cy="474" r="3.5" fill="'+INK+'"/>';
+  const on=' font-weight="700" fill="#a3231c"', st=(o)=>o?"open":"closed", s2=(o)=>o?on:undefined;
+  g+=txt(518,370,"Handle")+txt(474,408,"Pump plunger")+txt(282,374,"Ram")+txt(282,392,"(lifting cylinder)");
+  g+=txt(468,500,"Inlet check valve:")+txt(468,518,st(fIn),"start",s2(fIn));
+  g+=txt(347,418,"Delivery","middle")+txt(347,436,"check valve:","middle")+txt(347,454,st(fOut||fOv),"middle",s2(fOut||fOv));
+  g+=txt(316,508,"Release valve:")+txt(316,526,st(sim.releaseOpen),"start",s2(sim.releaseOpen));
+  g+=txt(106,490,"Overload","end")+txt(106,508,"relief valve:","end")+txt(106,526,st(fOv),"end",s2(fOv));
+  g+=txt(150,563,"Reservoir","middle")+txt(285,563,"Reservoir","middle")+txt(442,563,"Reservoir","middle");
+  g+=txt(400,130,"Pressure under the ram:")+txt(400,152,U.press(sim.hpP),"start",' font-weight="700" fill="'+INK+'"');
+  CKT.innerHTML=g+'</g>';
+}
+
 /* ============================================================
    8. UI WIRING
    ============================================================ */
@@ -1672,6 +1812,7 @@ function frame(now){
   const dt=Math.min((now-last)/1000, 0.05); last=now;
   if(!sim.paused) step(dt);
   updateSVG();
+  updateCircuit();
   acc+=dt; if(acc>0.08){ updateDash(); acc=0; }
   requestAnimationFrame(frame);
 }

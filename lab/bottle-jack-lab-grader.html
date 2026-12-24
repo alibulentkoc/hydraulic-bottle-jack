@@ -47,6 +47,13 @@
   input.val.master{background:#f4f1e8}
   .tolcell input{width:62px}
 
+  .scroll{overflow-x:auto}
+  @media (max-width:700px){
+    .sheet{padding:20px 14px 36px}
+    .scroll table{min-width:600px}
+    .toolbar{flex-wrap:wrap;margin:12px 10px 0}
+  }
+
   .verdict{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;
     letter-spacing:.06em;padding:2px 8px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
   .v-ok{color:var(--ok);background:var(--ok-bg)}
@@ -109,14 +116,14 @@ answers that do not follow from the numbers reported alongside them.</div>
 <div class="idrow" id="idrow"></div>
 
 <h2 class="band">Measurement audit</h2>
-<table>
+<div class="scroll"><table>
   <thead><tr>
     <th style="width:30%">Dimension</th><th style="width:9%">Symbol</th>
     <th style="width:14%">Master</th><th style="width:14%">Reported</th>
     <th style="width:11%">Tolerance</th><th style="width:11%">Deviation</th><th>Verdict</th>
   </tr></thead>
   <tbody id="audit"></tbody>
-</table>
+</table></div>
 
 <div class="summary" id="summary"></div>
 <ul class="flags" id="flags"></ul>
@@ -126,14 +133,14 @@ answers that do not follow from the numbers reported alongside them.</div>
   <b>From master</b> is the correct answer for this jack. <b>From reported</b> is what this group
   should have obtained from their own measurements; that is the figure to grade their arithmetic
   against.</p>
-<table>
+<div class="scroll"><table>
   <thead><tr>
     <th style="width:34%">Quantity</th><th style="width:10%">Units</th>
     <th style="width:18%">From master</th><th style="width:18%">From reported</th>
     <th>Difference</th>
   </tr></thead>
   <tbody id="answers"></tbody>
-</table>
+</table></div>
 
 <h2 class="band">Suggested marking</h2>
 <div class="note" style="border-left-color:var(--ok)">
@@ -141,7 +148,7 @@ answers that do not follow from the numbers reported alongside them.</div>
   heaviest single share on the measurements themselves, which the answer sheet cannot supply, and
   spread the remainder across the sketch, the calculations, and the interpretation in question 13.
 </div>
-<table>
+<div class="scroll"><table>
   <thead><tr><th style="width:62%">Component</th><th style="width:14%">Weight</th><th>Source</th></tr></thead>
   <tbody>
     <tr><td>Measurement data and technique, including reading spread and instrument choice</td>
@@ -155,7 +162,7 @@ answers that do not follow from the numbers reported alongside them.</div>
     <tr><td>Closing paragraph on what the drained jacks could not confirm</td>
         <td class="num">10</td><td>Report section</td></tr>
   </tbody>
-</table>
+</table></div>
 
 </div>
 
@@ -261,11 +268,11 @@ const $ = function(id){ return document.getElementById(id); };
     html += '<tr>'+
       '<td>'+m.lab+'</td>'+
       '<td class="sym">'+m.sym+'</td>'+
-      '<td class="num"><input class="val master" type="number" step="any" id="m_'+m.k+'" value="'+m.v+'"> '+
+      '<td class="num"><input class="val master" type="number" step="any" id="m_'+m.k+'" aria-label="'+m.lab+', master value" value="'+m.v+'"> '+
         '<span style="color:var(--ink-3);font-size:11px">'+m.u+'</span></td>'+
-      '<td class="num"><input class="val" type="number" step="any" id="r_'+m.k+'" value="'+m.v+'"></td>'+
+      '<td class="num"><input class="val" type="number" step="any" id="r_'+m.k+'" aria-label="'+m.lab+', reported value" value="'+m.v+'"></td>'+
       '<td class="num tolcell">'+(m.tol>0 ?
-        '<input class="val" type="number" step="any" id="t_'+m.k+'" value="'+m.tol+'">' :
+        '<input class="val" type="number" step="any" id="t_'+m.k+'" aria-label="'+m.lab+', tolerance" value="'+m.tol+'">' :
         '<span style="color:var(--ink-3)">-</span>')+'</td>'+
       '<td class="num" id="d_'+m.k+'">-</td>'+
       '<td id="v_'+m.k+'"></td>'+

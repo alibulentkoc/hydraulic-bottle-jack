@@ -24,6 +24,8 @@ network access, no dependencies at runtime.
 | File | What it is |
 | --- | --- |
 | `simulator/hydraulic-bottle-jack.html` | Interactive parametric cross section |
+| `simulator/bottle-jack-3d.html` | 3D model with 43 parts: disassembly and reassembly in 17 steps, exploded view, section cut, oil passages |
+| `src3d/` | Source of the 3D model and its build script |
 | `lab/bottle-jack-lab-handout.html` | Student handout, typeset as a LaTeX-style article: objectives, principles, procedure, data tables, questions 2 to 13 |
 | `lab/bottle-jack-in-class-exercise.html` | Two-page in-class exercise: one measured jack, dimensions on the figure, ten calculations, checked against the simulation |
 | `lab/bottle-jack-in-class-exercise-solutions.html` | Worked solutions to the in-class exercise, including the exploration prompts |
@@ -31,16 +33,26 @@ network access, no dependencies at runtime.
 | `lab/bottle-jack-lab-grader.html` | Instructor grading tool: measurement audit against master dimensions |
 | `lab/bottle-jack-lab-handout-A4.pdf` | The handout as a print-ready A4 PDF, ten pages, with page numbers |
 | `tools/build-pdf.py` | Rebuilds that PDF from the handout |
-| `tests/` | Verification suite, 181 checks |
+| `tests/` | Verification suite, 182 checks |
 
-Open any of the three files directly in a browser. The two laboratory documents
-are formatted to print.
+Open any of the HTML files directly in a browser. The laboratory documents are
+formatted to print.
+
+## The 3D model
+
+`simulator/bottle-jack-3d.html` shows a representative 2-ton jack. It is one file
+and needs no network, but it needs a browser with WebGL 2. Its main dimensions are
+the default dimensions of the simulator. It does not follow the values that a
+student types into the simulator, and it is not a copy of one manufacturer's jack.
+The command to rebuild it is in `src3d/build.js`. It contains three.js,
+three-bvh-csg and three-mesh-bvh, all under the MIT license; see
+`src3d/THIRD-PARTY-LICENSES.txt`.
 
 ## The simulator
 
 Drag the red handle, or use **Pump once** and **Auto pump**. Amber is reservoir
-oil, green is pressurized oil. Every dimension is typed into the panel on the
-right, in SI or US customary, and the drawing and all calculations follow.
+oil, green is pressurized oil. Every dimension is typed into the Dimensions
+panel, in SI or US customary, and the drawing and all calculations follow.
 
 The design rule throughout is that **physics drives the animation, not the
 reverse**. The simulator maintains an explicit hydraulic state machine
@@ -155,7 +167,7 @@ npm install     # jsdom, for the interface checks only
 npm test
 ```
 
-181 checks in eight suites:
+182 checks in eight suites:
 
 - **physics** (21): volume conservation across pump cycles and through the release
   valve, area-ratio scaling, load holding, stroke limiting, relief behaviour at
