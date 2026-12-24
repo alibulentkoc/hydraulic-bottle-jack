@@ -9,6 +9,11 @@
   section view. Both are drawn from the same state and move together.
   The ram, handle and pump stand at the same places and heights in both views.
   The release valve is drawn as an adjustable orifice: two arcs and a diagonal arrow.
+- Every page has the same row of links: home, simulator, 3D model, handout,
+  exercise and the textbook chapter. The landing page groups the files for
+  students and for instructors.
+- Simulator on a phone: the circuit fits the screen, and the pump buttons stay
+  in reach.
 - Simulator: a self-paced guide of six steps, each with a hidden answer.
 - Simulator: both drawings and the controls are visible without scrolling on a
   1366 x 768 screen. The entry panels are below the drawings.
