@@ -3,132 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hydraulic Bottle Jack - Interactive Cross Section and Lab Materials</title>
+<title>Hydraulic bottle jack: how it works, and a lab to measure one</title>
+<meta name="description" content="Pump a bottle jack on the screen, take it apart in 3D, and use the lab handout to measure a real one.">
 <style>
-  :root{
-    --paper:#fbfaf7; --ink:#1b2128; --ink-2:#4a545e; --ink-3:#7c8791;
-    --rule:#d6d2c8; --rule-2:#b9b3a5; --accent:#14794c; --accent-bg:#eaf5ef;
-    --mono: ui-monospace,"SFMono-Regular","Cascadia Mono","Consolas","Liberation Mono",monospace;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  }
   *{box-sizing:border-box}
-  body{margin:0;background:#eceae4;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
-  .wrap{max-width:780px;margin:0 auto;background:var(--paper);padding:38px 44px 52px;
-        box-shadow:0 0 0 1px var(--rule);min-height:100vh}
-  header{border-bottom:2.5px solid var(--ink);padding-bottom:15px;margin-bottom:22px}
-  h1{font-family:var(--serif);font-size:28px;font-weight:600;margin:0 0 5px;letter-spacing:-.01em}
-  .by{font-size:15px;margin:9px 0 0}
-  .safety{border-left:4px solid #9d2f28;background:#fbeeed;padding:11px 15px;margin:0 0 22px;font-size:14px}
-  .sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-  p.lead{font-family:var(--serif);font-size:16.5px;margin:0 0 26px}
-  a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule-2);
-    border-left:4px solid var(--accent);border-radius:3px;padding:15px 18px;margin-bottom:13px;background:#fff}
-  a.card:hover{background:var(--accent-bg)}
-  a.card b{font-family:var(--serif);font-size:17px;font-weight:600;display:block;margin-bottom:3px}
-  a.card span{font-size:13.5px;color:var(--ink-2)}
-  a.card em{font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--accent);display:block;margin-top:6px}
-  h2{font-family:var(--mono);font-size:11px;letter-spacing:.19em;text-transform:uppercase;
-    border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin:34px 0 12px}
-  .meta{font-size:13.5px;color:var(--ink-2)}
-  .meta a{color:var(--accent)}
-  code{font-family:var(--mono);font-size:12.5px;background:#f1eee7;padding:1px 5px;border-radius:2px}
+  body{margin:0;background:#fff;color:#16191c;font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+  a{color:#a01810} a:hover{color:#5f0d08}
+  a:focus-visible{outline:3px solid #a01810;outline-offset:3px}
+  main,footer{max-width:1060px;margin:0 auto;padding:0 24px}
+  h1{font-size:40px;line-height:1.1;font-weight:700;margin:34px 0 6px}
+  .who{margin:0 0 20px;color:#50585f}
+  .intro{max-width:650px;margin:0}
+  h2{font-size:23px;line-height:1.25;margin:0 0 6px}
+  figure{margin:14px 0 40px}
+  .plate{display:block;width:100%;height:auto}
+  .plate text{font-size:21px;fill:#16191c}
+  .plate path{stroke:#6d757c;stroke-width:1.2;fill:none} .plate circle{fill:#16191c}
+  figcaption{font-size:15px;color:#50585f;max-width:650px}
+  .two{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .two img{display:block;width:100%;height:auto;border:1px solid #c9ced2;margin:0 0 12px}
+  .two p{margin:0}
+  .warn{margin:40px 0;padding:12px 0;border-top:3px solid #a01810;border-bottom:3px solid #a01810}
+  table{border-collapse:collapse;width:100%;margin:10px 0 0}
+  td{vertical-align:top;padding:9px 18px 9px 0;border-top:1px solid #d5d9dc}
+  td:first-child{width:36%}
+  section{margin:0 0 40px}
+  footer{border-top:1px solid #16191c;padding-top:16px;padding-bottom:40px;font-size:15px;color:#3b4248}
+  @media (max-width:700px){
+    body{font-size:16px} main,footer{padding-left:16px;padding-right:16px}
+    h1{font-size:31px;margin-top:22px} .two{grid-template-columns:1fr} .two div+div{margin-top:30px}
+    figure{overflow:hidden} .plate{width:136%;margin-left:-18%} .plate .names{display:none}
+    td{display:block;width:auto!important;padding:9px 0 0} td+td{border-top:0;padding:0 0 9px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<main>
+<h1>Hydraulic bottle jack</h1>
+<p class="who">Ali Bulent Koc, Agricultural Sciences Department, Clemson University</p>
 
-<header>
-  <h1>Hydraulic Bottle Jack</h1>
-  <div class="sub">Interactive cross section and laboratory materials</div>
-  <p class="by"><b>Dr. Ali Bulent Koc</b><br>Agricultural Sciences Department, Clemson University</p>
-</header>
+<p class="intro">A bottle jack has a pump, a reservoir, valves and a cylinder, all inside one small body. That makes it a good
+first hydraulic system to study. Here you can pump one on the screen, take one apart, and then measure a real one in the lab.</p>
 
-<p class="lead">A bottle jack is the smallest complete fluid power system in common use: reservoir,
-pump, check valves, directional control, actuator, and passages, performing a full hydraulic cycle in
-a device you can hold in one hand.</p>
+<figure>
+<svg class="plate" viewBox="0 0 1300 940" role="img" aria-label="A bottle jack taken apart. From left to right: the top nut with the extension screw, the ram with its seals, the reservoir tube above the lifting cylinder, and the pump plunger above the pump cylinder. The base with its valve balls and the release valve is below.">
+<image href="img/jack-parts.jpg" x="190" y="0" width="860" height="940"/>
+<g class="names"><path d="M174,90 L508,88"/><circle cx="508" cy="88" r="3.5"/><text x="168" y="97" text-anchor="end">Oil filler plug</text><path d="M174,400 L298,450"/><circle cx="298" cy="450" r="3.5"/><text x="168" y="407" text-anchor="end">Top nut</text><path d="M174,310 L442,385"/><circle cx="442" cy="385" r="3.5"/><text x="168" y="317" text-anchor="end">Ram</text><path d="M174,650 L305,640"/><circle cx="305" cy="640" r="3.5"/><text x="168" y="657" text-anchor="end">Extension screw</text><path d="M174,800 L452,732"/><circle cx="452" cy="732" r="3.5"/><text x="168" y="807" text-anchor="end">Ram seal</text><path d="M174,900 L520,885"/><circle cx="520" cy="885" r="3.5"/><text x="168" y="907" text-anchor="end">Release valve</text><path d="M1066,70 L680,110"/><circle cx="680" cy="110" r="3.5"/><text x="1072" y="77" text-anchor="start">Reservoir tube</text><path d="M1066,160 L920,155"/><circle cx="920" cy="155" r="3.5"/><text x="1072" y="167" text-anchor="start">Handle socket</text><path d="M1066,330 L838,330"/><circle cx="838" cy="330" r="3.5"/><text x="1072" y="337" text-anchor="start">Pump plunger</text><path d="M1066,430 L695,480"/><circle cx="695" cy="480" r="3.5"/><text x="1072" y="437" text-anchor="start">Lifting cylinder</text><path d="M1066,545 L828,570"/><circle cx="828" cy="570" r="3.5"/><text x="1072" y="552" text-anchor="start">Pump cylinder</text><path d="M1066,700 L823,733"/><circle cx="823" cy="733" r="3.5"/><text x="1072" y="707" text-anchor="start">Inlet check valve</text><path d="M1066,775 L648,710"/><circle cx="648" cy="710" r="3.5"/><text x="1072" y="782" text-anchor="start">Delivery check valve</text><path d="M1066,860 L840,820"/><circle cx="840" cy="820" r="3.5"/><text x="1072" y="867" text-anchor="start">Base</text></g></svg>
+<figcaption>A 2-ton jack, taken apart. You can <a href="simulator/bottle-jack-3d.html">do this yourself in 3D</a>.</figcaption>
+</figure>
 
-<p class="meta">For students, teachers, extension educators and anyone who learns hydraulics without a class. Start with
-the simulator. It has a self-paced guide of six steps. It needs only a web browser. The laboratory uses real jacks that are drained of oil.</p>
-
-<p class="safety"><b>Safety:</b> Never work under a load that is held only by a jack. Support the load with jack stands first. Open a release valve slowly, because the load drives the descent.</p>
-
-<h2>1. See how it works</h2>
-
-<a class="card" href="simulator/hydraulic-bottle-jack.html">
-  <b>Simulator: section view and circuit</b>
-  <span>Pump the handle and watch the oil move in the section view and in the circuit diagram beside it. Every dimension is editable, and the
-  ram rises only by the volume the pump actually delivers.</span>
-  <em>Open the simulator</em>
-</a>
-
-<a class="card" href="simulator/bottle-jack-3d.html">
-  <b>3D model: take the jack apart</b>
-  <span>Take a bottle jack apart and put it together again, one step at a time. Turn it, cut it open,
-  look at the oil passages, and select any of its 43 parts to read what it does.</span>
-  <em>Open the 3D model</em>
-</a>
-
-<h2>2. Work with it</h2>
-
-<a class="card" href="lab/bottle-jack-lab-handout.html">
-  <b>Student handout</b>
-  <span>Objectives, eight core principles, safety, measurement procedure ordered for jacks that hold
-  no oil, data tables, and questions 2 through 13.</span>
-  <em>Open and print</em>
-</a>
-
-<a class="card" href="lab/bottle-jack-lab-handout-A4.pdf">
-  <b>Student handout, A4 PDF</b>
-  <span>The same handout as a ten-page A4 PDF with page numbers, ready to duplicate.</span>
-  <em>Download</em>
-</a>
-
-<a class="card" href="lab/bottle-jack-in-class-exercise.html">
-  <b>In-class exercise</b>
-  <span>One measured jack, its dimensions on the figure, ten calculations by hand, then checked
-  against the simulation. Two pages.</span>
-  <em>Open and print</em>
-</a>
-
-<a class="card" href="lab/bottle-jack-in-class-exercise-solutions.html">
-  <b>In-class exercise, solutions</b>
-  <span>Every calculation worked with formula, substitution and result, including the three
-  exploration prompts.</span>
-  <em>Open and print</em>
-</a>
-
-<h2>3. Learn the theory</h2>
-
-<a class="card" href="https://alibulentkoc.github.io/hydraulic-power-ag-machines/ch03-bottle-jack/index.html">
-  <b>Textbook, Chapter 3</b>
-  <span>Pressure, Pascal's law, force multiplication and check valves, in three lessons with worked
-  examples and questions. Free, in the browser.</span>
-  <em>Open the chapter</em>
-</a>
-
-<h2>For instructors</h2>
-
-<a class="card" href="lab/bottle-jack-lab-answer-sheet.html">
-  <b>Instructor answer sheet</b>
-  <span>Enter the measured geometry and every formula, substitution, and result recomputes.</span>
-  <em>Open and print</em>
-</a>
-
-<a class="card" href="lab/bottle-jack-lab-grader.html">
-  <b>Instructor grading tool</b>
-  <span>Audit a group's reported measurements against the jack's master dimensions, and see every
-  answer computed from both.</span>
-  <em>Open</em>
-</a>
-
-<h2>About</h2>
-<p class="meta">All the pages run entirely in the browser and work offline once loaded. Source and
-verification suite: <a href="https://github.com/alibulentkoc/hydraulic-bottle-jack">github.com/alibulentkoc/hydraulic-bottle-jack</a>.
-Archived at <a href="https://doi.org/10.5281/zenodo.22181633">doi.org/10.5281/zenodo.22181633</a>.
-Code under MIT, instructional content under CC BY 4.0.</p>
-
+<section class="two">
+<div>
+<a href="simulator/hydraulic-bottle-jack.html"><img src="img/simulator.png" alt="The simulator: a section through the jack at the left, and its circuit at the right" width="900" height="506"></a>
+<h2><a href="simulator/hydraulic-bottle-jack.html">Pump the jack</a></h2>
+<p>Watch the oil move through the jack and through its circuit at the same time. Then change a diameter or the handle length and see what happens. Start here if this is new to you.</p>
 </div>
+<div>
+<a href="simulator/bottle-jack-3d.html"><img src="img/3d.png" alt="The 3D model of the jack, cut open to show the ram and the pump" width="900" height="506"></a>
+<h2><a href="simulator/bottle-jack-3d.html">Take the jack apart</a></h2>
+<p>Remove the parts one step at a time and put them back. Cut the jack open, or follow the oil passages through the base.</p>
+</div>
+</section>
+
+<p class="warn"><strong>Never work under a load that is held only by a jack.</strong> Put jack stands under it first. Open the release valve slowly, because the load pushes the ram down.</p>
+
+<section>
+<h2>In the lab</h2>
+<p class="intro">The jacks for this lab are drained, so there is no oil to spill. You take the measurements with calipers and bore gauges, and calculate what the jack should do.</p>
+<table>
+<tr><td><a href="lab/bottle-jack-lab-handout.html">Lab handout</a> (<a href="lab/bottle-jack-lab-handout-A4.pdf">PDF, A4</a>)</td><td>What to measure, the data tables and the questions.</td></tr>
+<tr><td><a href="lab/bottle-jack-in-class-exercise.html">Class exercise</a></td><td>Two pages. Ten calculations by hand for one jack, which you then check in the simulator.</td></tr>
+<tr><td><a href="lab/bottle-jack-in-class-exercise-solutions.html">Solutions to the exercise</a></td><td>Try it yourself first.</td></tr>
+<tr><td><a href="https://alibulentkoc.github.io/hydraulic-power-ag-machines/ch03-bottle-jack/index.html">Chapter 3 of the textbook</a></td><td>Pressure, Pascal's law, force and check valves, with worked examples.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>If you teach this lab</h2>
+<p class="intro">The <a href="lab/bottle-jack-lab-answer-sheet.html">answer sheet</a> works out every answer from the dimensions of your own jack. The <a href="lab/bottle-jack-lab-grader.html">grading tool</a> compares a group's measurements with yours, so that a measuring mistake is not counted again as a calculation mistake.</p>
+</section>
+</main>
+
+<footer>
+<p>You may copy and change these materials (CC BY 4.0; the code is MIT). The files are on <a href="https://github.com/alibulentkoc/hydraulic-bottle-jack">GitHub</a> and work without an internet connection. To cite them, use <a href="https://doi.org/10.5281/zenodo.22181633">doi.org/10.5281/zenodo.22181633</a>.</p>
+</footer>
 </body>
 </html>
