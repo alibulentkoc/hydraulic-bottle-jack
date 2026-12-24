@@ -6,7 +6,7 @@
 <title>Hydraulic Bottle Jack - Laboratory Answer Sheet</title>
 <style>
   :root{
-    --paper:#fbfaf7;
+    --paper:#fff;
     --ink:#1b2128;
     --ink-2:#4a545e;
     --ink-3:#7c8791;
@@ -16,9 +16,9 @@
     --accent-bg:#eaf5ef;
     --given:#8a5a12;
     --given-bg:#fbf3e2;
-    --mono: ui-monospace,"SFMono-Regular","Cascadia Mono","Consolas","Liberation Mono",monospace;
-    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --sans: "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box}
   body{margin:0;background:#eceae4;color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.5}
@@ -26,8 +26,8 @@
          box-shadow:0 0 0 1px var(--rule)}
 
   header{border-bottom:2.5px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
-  header h1{font-family:var(--serif);font-size:27px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
-  header .sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+  header h1{font-family:var(--serif);font-size:27px;font-weight:600;margin:0 0 4px;}
+  header .sub{font-family:var(--mono);font-size:13px;color:var(--ink-3)}
   .idline{display:flex;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
   .idline span{flex:1 1 auto;margin-right:26px;border-bottom:1px solid var(--rule-2);padding-bottom:3px}
 
@@ -36,7 +36,7 @@
           font-size:13.5px;color:var(--ink-2)}
   .assume b{color:var(--ink)}
 
-  h2.band{font-family:var(--mono);font-size:11px;letter-spacing:.19em;text-transform:uppercase;
+  h2.band{font-family:var(--mono);font-size:13px;
     color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin:34px 0 16px}
 
   /* measurement block */
@@ -49,7 +49,7 @@
   .m input{width:78px;font-family:var(--mono);font-size:13px;text-align:right;padding:3px 6px;
     border:1px solid var(--rule-2);border-radius:2px;background:#fff;color:var(--ink)}
   .m input:focus{outline:2px solid var(--accent);outline-offset:1px}
-  .m u{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-decoration:none;margin-left:5px}
+  .m u{font-family:var(--mono);font-size:13px;color:var(--ink-3);text-decoration:none;margin-left:5px}
   .flag{background:var(--given-bg);border-color:var(--given)}
 
   /* question cards */
@@ -75,7 +75,7 @@
 
   .toolbar{max-width:920px;margin:16px auto 0;display:flex;justify-content:flex-end}
   .toolbar > * + *{margin-left:9px}
-  .toolbar button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:8px 14px;
+  .toolbar button{font-family:var(--mono);font-size:12px;padding:8px 14px;
     background:#fff;border:1px solid var(--rule-2);border-radius:3px;cursor:pointer;color:var(--ink)}
   .toolbar button:hover{background:#f3f1ea}
 
@@ -87,15 +87,18 @@
     .m input{border:0;border-bottom:1px solid #999;border-radius:0}
   }
   /* links between the pages of this site; not printed */
-  .gobar{background:#1b2128;padding:7px 12px 1px;font:14px/1.3 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;text-align:left}
-  .gobar a{display:inline-block;margin:0 6px 6px 0;padding:6px 11px;border:1px solid #56616b;border-radius:4px;color:#f2f5f7;text-decoration:none}
-  .gobar a:hover,.gobar a:focus{background:#39434c}
-  .gobar a[aria-current]{background:#f2f5f7;color:#1b2128;border-color:#f2f5f7;font-weight:600}
+  .gobar{background:#fff;padding:10px 16px 4px;border-bottom:1px solid #c9ced2;font:15px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:left}
+  .gobar a{display:inline-block;margin:0 18px 6px 0;padding:3px 0;color:#a01810;text-decoration:none}
+  .gobar a:hover,.gobar a:focus{text-decoration:underline}
+  .gobar a[aria-current]{color:#16191c;font-weight:700;border-bottom:3px solid #a01810;padding-bottom:1px}
   @media print{.gobar{display:none}}
+  body{background:#fff}
+  .sheet{box-shadow:none}
+  h2,h3{font-size:18px}
 </style>
 </head>
 <body>
-<nav class="gobar" aria-label="Pages of this site"><a href="../index.html">Home</a><a href="../simulator/hydraulic-bottle-jack.html">Simulator and circuit</a><a href="../simulator/bottle-jack-3d.html">3D model</a><a href="bottle-jack-lab-handout.html">Lab handout</a><a href="bottle-jack-in-class-exercise.html">Exercise</a><a href="https://alibulentkoc.github.io/hydraulic-power-ag-machines/ch03-bottle-jack/index.html">Textbook: Chapter 3</a></nav>
+<nav class="gobar" aria-label="Pages of this site"><a href="../index.html">Home</a><a href="../simulator/hydraulic-bottle-jack.html">Simulator</a><a href="../simulator/bottle-jack-3d.html">3D model</a><a href="bottle-jack-lab-handout.html">Lab handout</a><a href="bottle-jack-in-class-exercise.html">Class exercise</a><a href="https://alibulentkoc.github.io/hydraulic-power-ag-machines/ch03-bottle-jack/index.html">Textbook chapter</a></nav>
 
 <div class="toolbar">
   <button id="bPrint">Print</button>

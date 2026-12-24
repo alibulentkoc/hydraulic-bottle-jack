@@ -9,6 +9,8 @@
   section view. Both are drawn from the same state and move together.
   The ram, handle and pump stand at the same places and heights in both views.
   The release valve is drawn as an adjustable orifice: two arcs and a diagonal arrow.
+- New plain look for all pages: white, one typeface, no boxes. The home page
+  shows the jack taken apart, with the names of its parts.
 - Every page has the same row of links: home, simulator, 3D model, handout,
   exercise and the textbook chapter. The landing page groups the files for
   students and for instructors.

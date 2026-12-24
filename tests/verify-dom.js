@@ -85,7 +85,7 @@ module.exports = new Promise(resolve => {
       click(d, w, "bAuto");
       setTimeout(() => {
         ok("auto pump advances the state machine",
-           d.getElementById("statePill").textContent !== "IDLE",
+           d.getElementById("statePill").textContent !== "Ready",
            d.getElementById("statePill").textContent);
         ok("handle angle reads live", /deg/.test(row("Handle angle now")), row("Handle angle now"));
         click(d, w, "bAuto");
