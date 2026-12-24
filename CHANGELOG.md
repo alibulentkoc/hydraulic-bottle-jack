@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.0 - not released yet
+
+- Simulator: a circuit diagram in the style of ISO 1219-1 stands beside the
+  section view. Both are drawn from the same state and move together.
+- Simulator: a self-paced guide of six steps, each with a hidden answer.
+- Simulator: both drawings and the controls are visible without scrolling on a
+  1366 x 768 screen. The entry panels are below the drawings.
+- Simulator: when the ram is on its stop and pumping continues, the pressure
+  under the ram rises to the relief valve setting. It stayed at the load
+  pressure before. Status messages now use the selected unit system.
+- Author, audience and a safety note on the landing page and the simulator.
+- Landing page: the question range and the description of the files corrected.
+- Handout and grading tool fit a phone screen. The input fields of the grading
+  tool have labels for screen readers.
+
 ## 1.2.0 - 2026-08-30
 
 - Simulator reservoir is now defined by measurable geometry: jack body inside

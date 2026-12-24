@@ -97,6 +97,21 @@
     border:.8px solid var(--rule-2);border-radius:2px;cursor:pointer;color:var(--ink)}
   :focus{outline:1px dotted var(--rule-2);outline-offset:2px}
 
+  @media screen and (max-width:760px){
+    .page{padding:22px 16px 30px}
+    p,ol.tight li,ol.principles li,ul.plain li,figcaption,.prob .ask{text-align:left}
+    .namedate{display:block;text-align:left}
+    .namedate span{display:block;margin:0 0 10px}
+    .toolbar{flex-wrap:wrap;margin:12px 12px 0}
+    .eq{overflow-x:auto}
+    .given{overflow-wrap:break-word;word-wrap:break-word}
+    .ansline u{min-width:80px}
+    table{table-layout:fixed;word-wrap:break-word;overflow-wrap:break-word}
+    td.sym{white-space:normal}
+    p{overflow-wrap:break-word;word-wrap:break-word}
+    p u{word-break:break-all}
+  }
+
   /* A4 with a deeper bottom margin reserved for the page number. No browser
      implements the CSS page margin-at-rules, so the number itself comes from
      the print dialog: switch on Headers and footers and it lands in the space
@@ -469,7 +484,7 @@ Power = P * Q          [ (lb/in^2)(in^3/s) = in-lb/s ]
   <p class="ask">Calculate the speed of extension, then use it with the rated load to find the linear
      power delivered to the load.</p>
   <div class="given">v = L / t
-Power = F * v          (AGM 206: linear power = force x speed)</div>
+Power = F * v          (linear power = force x speed)</div>
   <div class="work"></div>
   <p class="ansline">v =<u></u>in/s      Power =<u></u>hp</p>
 </div>
@@ -533,7 +548,7 @@ would have let you measure that this one did not.</p>
 
 <ol class="refs">
   <li><span class="hang">Koc, A. B. (2026). <i>Interactive Hydraulic Bottle Jack Cross Section and
-      Laboratory Materials</i> (Version 1.2.0) [Computer software and instructional materials].
+      Laboratory Materials</i> (Version 1.3.0) [Computer software and instructional materials].
       Agricultural Sciences Department, Agricultural Mechanization and Business Program, Clemson
       University. Zenodo. <code class="link">https://doi.org/10.5281/zenodo.22181633</code></span></li>
 </ol>

@@ -31,16 +31,16 @@ network access, no dependencies at runtime.
 | `lab/bottle-jack-lab-grader.html` | Instructor grading tool: measurement audit against master dimensions |
 | `lab/bottle-jack-lab-handout-A4.pdf` | The handout as a print-ready A4 PDF, ten pages, with page numbers |
 | `tools/build-pdf.py` | Rebuilds that PDF from the handout |
-| `tests/` | Verification suite, 181 checks |
+| `tests/` | Verification suite, 182 checks |
 
-Open any of the three files directly in a browser. The two laboratory documents
-are formatted to print.
+Open any of the HTML files directly in a browser. The laboratory documents are
+formatted to print.
 
 ## The simulator
 
 Drag the red handle, or use **Pump once** and **Auto pump**. Amber is reservoir
-oil, green is pressurized oil. Every dimension is typed into the panel on the
-right, in SI or US customary, and the drawing and all calculations follow.
+oil, green is pressurized oil. Every dimension is typed into the Dimensions
+panel, in SI or US customary, and the drawing and all calculations follow.
 
 The design rule throughout is that **physics drives the animation, not the
 reverse**. The simulator maintains an explicit hydraulic state machine
@@ -155,7 +155,7 @@ npm install     # jsdom, for the interface checks only
 npm test
 ```
 
-181 checks in eight suites:
+182 checks in eight suites:
 
 - **physics** (21): volume conservation across pump cycles and through the release
   valve, area-ratio scaling, load holding, stroke limiting, relief behaviour at

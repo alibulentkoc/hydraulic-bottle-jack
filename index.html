@@ -18,6 +18,8 @@
         box-shadow:0 0 0 1px var(--rule);min-height:100vh}
   header{border-bottom:2.5px solid var(--ink);padding-bottom:15px;margin-bottom:22px}
   h1{font-family:var(--serif);font-size:28px;font-weight:600;margin:0 0 5px;letter-spacing:-.01em}
+  .by{font-size:15px;margin:9px 0 0}
+  .safety{border-left:4px solid #9d2f28;background:#fbeeed;padding:11px 15px;margin:0 0 22px;font-size:14px}
   .sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
   p.lead{font-family:var(--serif);font-size:16.5px;margin:0 0 26px}
   a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule-2);
@@ -40,15 +42,21 @@
 <header>
   <h1>Hydraulic Bottle Jack</h1>
   <div class="sub">Interactive cross section and laboratory materials</div>
+  <p class="by"><b>Dr. Ali Bulent Koc</b><br>Agricultural Sciences Department, Clemson University</p>
 </header>
 
 <p class="lead">A bottle jack is the smallest complete fluid power system in common use: reservoir,
 pump, check valves, directional control, actuator, and passages, performing a full hydraulic cycle in
 a device you can hold in one hand.</p>
 
+<p class="meta">For students, teachers, extension educators and anyone who learns hydraulics without a class. Start with
+the simulator. It has a self-paced guide of six steps. It needs only a web browser. The laboratory uses real jacks that are drained of oil.</p>
+
+<p class="safety"><b>Safety:</b> Never work under a load that is held only by a jack. Support the load with jack stands first. Open a release valve slowly, because the load drives the descent.</p>
+
 <a class="card" href="simulator/hydraulic-bottle-jack.html">
   <b>Interactive cross section</b>
-  <span>Pump the handle and watch oil move through the circuit. Every dimension is editable, and the
+  <span>Pump the handle and watch the oil move in the section view and in the circuit diagram beside it. Every dimension is editable, and the
   ram rises only by the volume the pump actually delivers.</span>
   <em>Open the simulator</em>
 </a>
@@ -56,7 +64,7 @@ a device you can hold in one hand.</p>
 <a class="card" href="lab/bottle-jack-lab-handout.html">
   <b>Student handout</b>
   <span>Objectives, eight core principles, safety, measurement procedure ordered for jacks that hold
-  no oil, data tables, and questions 2 through 15.</span>
+  no oil, data tables, and questions 2 through 13.</span>
   <em>Open and print</em>
 </a>
 
@@ -94,7 +102,7 @@ a device you can hold in one hand.</p>
 </a>
 
 <h2>About</h2>
-<p class="meta">All three files run entirely in the browser and work offline once loaded. Source and
+<p class="meta">All the pages run entirely in the browser and work offline once loaded. Source and
 verification suite: <a href="https://github.com/alibulentkoc/hydraulic-bottle-jack">github.com/alibulentkoc/hydraulic-bottle-jack</a>.
 Archived at <a href="https://doi.org/10.5281/zenodo.22181633">doi.org/10.5281/zenodo.22181633</a>.
 Code under MIT, instructional content under CC BY 4.0.</p>
