@@ -4,6 +4,7 @@
 
 - Simulator: a circuit diagram in the style of ISO 1219-1 stands beside the
   section view. Both are drawn from the same state and move together.
+  The ram, handle and pump stand at the same places and heights in both views.
 - Simulator: a self-paced guide of six steps, each with a hidden answer.
 - Simulator: both drawings and the controls are visible without scrolling on a
   1366 x 768 screen. The entry panels are below the drawings.

@@ -1361,47 +1361,53 @@ function updateCircuit(){
     if(flow) o+='<path d="'+d+'" stroke="#1b2128" stroke-width="4" fill="none" stroke-dasharray="7 7" stroke-dashoffset="'+(-off)+'"/>';
     return o;
   };
-  const yP=132-28*u, yPin=yP-61, yR=132-40*h;
-  let g='<g transform="translate(34,96) scale(1.08)" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif">';
-  g+=band([[130,330],[130,280]],LOW,fIn);
-  g+=fOut||fOv ? band([[130,236],[130,190]],pc,false)+band([[130,150],[130,190],[250,190]],pc,true)
-               : band([[130,190],[250,190]],pc,false)+band([[130,236],[130,190],[130,150]],pc,fIn);
-  g+=band([[390,190],[390,150]],rc,fOut)+band([[294,190],[390,190]],rc,fOut||fOv);
-  g+=fRel ? band([[390,150],[390,190],[470,190],[470,232]],rc,true) : band([[390,190],[470,190],[470,232]],rc,false);
-  g+=band([[470,190],[560,190],[560,230]],rc,fOv);
-  if(fOv) g+=band([[390,190],[470,190]],rc,true);
-  g+=band([[470,268],[470,330]],LOW,fRel)+band([[560,270],[560,330]],LOW,fOv);
-  g+='<rect x="113" y="'+yP.toFixed(1)+'" width="34" height="'+(149-yP).toFixed(1)+'" fill="'+pc+'"/>'+
-     '<rect x="351" y="'+yR.toFixed(1)+'" width="78" height="'+(149-yR).toFixed(1)+'" fill="'+rc+'"/>';
-  g+='<path d="M130,330 V280 M130,236 V190 H250 M294,190 H560 M130,190 V150 M390,190 V150 M470,190 V232 M470,268 V330 M560,190 V230 M560,270 V330"'+K+'/>';
-  g+='<path d="M112,322 v14 h36 v-14 M452,322 v14 h36 v-14 M542,322 v14 h36 v-14"'+K+'/>';
+  // The parts stand at the same places and heights as in the section view of the
+  // default jack: ram at x = 232, handle pivot at 372, pump at 442, base at 452.
+  // They stay there when the dimensions change, and move by the same fractions.
+  const X=232, XP=442, PV=372, YV=340, YL=474;
+  const s=0.5714*u, c=Math.sqrt(1-s*s);
+  const xPin=PV+70*c, yPin=YV-70*s, xH=PV+182*c, yH=YV-182*s;
+  const yP=433-40*u, yR=436-110*h, yT=yR-196;
+  const n1=v=>v.toFixed(1);
+  let g='<g font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif">';
+  g+=band([[XP,540],[XP,522]],LOW,fIn);
+  g+=fOut||fOv ? band([[XP,488],[XP,YL]],pc,false)+band([[XP,452],[XP,YL],[379,YL]],pc,true)
+               : band([[XP,YL],[379,YL]],pc,false)+band([[XP,488],[XP,YL],[XP,452]],pc,fIn);
+  g+=band([[285,YL],[285,488]],rc,false)+band([[X,YL],[150,YL],[150,486]],rc,fOv);
+  g+=band([[345,YL],[X,YL]],rc,fOut||fOv)+band([[X,YL],[X,452]],rc,fOut);
+  if(fRel) g+=band([[X,452],[X,YL],[285,YL],[285,488]],rc,true);
+  g+=band([[285,518],[285,540]],LOW,fRel)+band([[150,522],[150,540]],LOW,fOv);
+  g+='<rect x="423" y="'+n1(yP)+'" width="38" height="'+n1(451-yP)+'" fill="'+pc+'"/>'+
+     '<rect x="193" y="'+n1(yR)+'" width="78" height="'+n1(451-yR)+'" fill="'+rc+'"/>';
+  g+='<path d="M442,540 V522 M442,488 V452 M442,474 H379 M345,474 H150 V486 M232,474 V452 M285,474 V488 M285,518 V540 M150,522 V540"'+K+'/>';
+  g+='<path d="M424,534 v12 h36 v-12 M267,534 v12 h36 v-12 M132,534 v12 h36 v-12"'+K+'/>';
   // check valves: the point of the V is at the inlet, and an open ball stands off its seat
   const ks=fIn?7:0, kd=(fOut||fOv)?7:0;
-  g+='<path d="M116,246 L130,280 L144,246"'+K+'/><circle cx="130" cy="'+(258-ks)+'" r="8" fill="#d9a441" stroke="'+INK+'" stroke-width="2"/>';
-  g+='<path d="M284,176 L250,190 L284,204"'+K+'/><circle cx="'+(272+kd)+'" cy="190" r="8" fill="#d9a441" stroke="'+INK+'" stroke-width="2"/>';
-  // pump plunger with its hand lever
-  const yG=62+(yPin-62)*166/66, yG2=62+(yPin-62)*122/66;
-  g+='<rect x="112" y="80" width="36" height="70"'+K+'/><path d="M112,'+yP.toFixed(1)+' H148 M130,'+yP.toFixed(1)+' V'+yPin.toFixed(1)+'"'+K+'/>';
-  g+='<path d="M196,62 L30,'+yG.toFixed(1)+'" stroke="#d43b33" stroke-width="4"/><path d="M74,'+yG2.toFixed(1)+' L30,'+yG.toFixed(1)+'" stroke="#8f231d" stroke-width="8" stroke-linecap="round"/>';
-  g+='<circle cx="196" cy="62" r="5" fill="'+INK+'"/><circle cx="130" cy="'+yPin.toFixed(1)+'" r="4" fill="#ffffff" stroke="'+INK+'" stroke-width="2"/><path d="M196,62 V80 M184,80 H208"'+K+'/>';
+  g+='<path d="M428,488 L442,522 L456,488"'+K+'/><circle cx="442" cy="'+(500-ks)+'" r="8" fill="#d9a441" stroke="'+INK+'" stroke-width="2"/>';
+  g+='<path d="M345,460 L379,474 L345,488"'+K+'/><circle cx="'+(357-kd)+'" cy="474" r="8" fill="#d9a441" stroke="'+INK+'" stroke-width="2"/>';
+  // pump plunger, link and hand lever
+  g+='<rect x="422" y="359" width="40" height="93"'+K+'/><path d="M422,'+n1(yP)+' H462" stroke="'+INK+'" stroke-width="5"/><path d="M442,'+n1(yP)+' L'+n1(xPin)+','+n1(yPin)+'"'+K+'/>';
+  g+='<path d="M'+PV+','+YV+' V360 M358,360 H386"'+K+'/>';
+  g+='<path d="M'+PV+','+YV+' L'+n1(xH)+','+n1(yH)+'" stroke="#d43b33" stroke-width="5" stroke-linecap="round"/><path d="M'+n1(PV+140*c)+','+n1(YV-140*s)+' L'+n1(xH)+','+n1(yH)+'" stroke="#8f231d" stroke-width="9" stroke-linecap="round"/>';
+  g+='<circle cx="'+PV+'" cy="'+YV+'" r="5" fill="'+INK+'"/><circle cx="'+n1(xPin)+'" cy="'+n1(yPin)+'" r="4.5" fill="#ffffff" stroke="'+INK+'" stroke-width="2"/>';
   // ram and load
-  g+='<rect x="350" y="70" width="80" height="80"'+K+'/><path d="M350,'+yR.toFixed(1)+' H430" stroke="'+INK+'" stroke-width="5"/><path d="M390,'+yR.toFixed(1)+' V'+(yR-60).toFixed(1)+'" stroke="'+INK+'" stroke-width="8"/>';
-  if(dims.load>0) g+='<rect x="352" y="'+(yR-90).toFixed(1)+'" width="76" height="30" fill="#39434a" stroke="'+INK+'" stroke-width="2"/>'+txt(390,(yR-70).toFixed(1),"Load","middle",' fill="#ffffff"');
+  g+='<rect x="192" y="298" width="80" height="154"'+K+'/><path d="M192,'+n1(yR)+' H272" stroke="'+INK+'" stroke-width="5"/><path d="M232,'+n1(yR)+' V'+n1(yT)+'" stroke="'+INK+'" stroke-width="8"/>';
+  if(dims.load>0) g+='<rect x="194" y="'+n1(yT-28)+'" width="76" height="28" fill="#39434a" stroke="'+INK+'" stroke-width="2"/>'+txt(232,n1(yT-9),"Load","middle",' fill="#ffffff"');
   // release valve: filled = closed
-  g+='<path d="M458,232 h24 l-24,36 h24 z" fill="'+(sim.releaseOpen?"#ffffff":"#57606a")+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/><path d="M470,250 H500 M500,240 V260"'+K+'/>';
+  g+='<path d="M273,488 h24 l-24,30 h24 z" fill="'+(sim.releaseOpen?"#ffffff":"#57606a")+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/><path d="M285,503 H309 M309,494 V512"'+K+'/>';
   // overload relief valve: the arrow moves in line with the ports when it opens
-  const ax=fOv?560:550;
-  g+='<rect x="540" y="230" width="40" height="40" fill="#ffffff" stroke="'+INK+'" stroke-width="2"/><path d="M'+ax+',236 V258"'+K+'/><path d="M'+ax+',264 l-5,-10 h10 z" fill="'+INK+'"/>';
-  g+='<path d="M580,250 l4,-8 l7,16 l7,-16 l7,16 l4,-8"'+K+'/><path d="M560,206 H522 V250 H540" stroke="'+INK+'" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
-  g+='<circle cx="130" cy="190" r="4" fill="'+INK+'"/><circle cx="390" cy="190" r="4" fill="'+INK+'"/><circle cx="470" cy="190" r="4" fill="'+INK+'"/><circle cx="560" cy="206" r="3.5" fill="'+INK+'"/>';
+  const ax=fOv?150:140;
+  g+='<rect x="130" y="486" width="40" height="36" fill="#ffffff" stroke="'+INK+'" stroke-width="2"/><path d="M'+ax+',490 V510"'+K+'/><path d="M'+ax+',518 l-5,-10 h10 z" fill="'+INK+'"/>';
+  g+='<path d="M170,504 l4,-8 l7,16 l7,-16 l7,16 l4,-8"'+K+'/><path d="M150,474 H114 V504 H130" stroke="'+INK+'" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+  g+='<circle cx="442" cy="474" r="4" fill="'+INK+'"/><circle cx="232" cy="474" r="4" fill="'+INK+'"/><circle cx="285" cy="474" r="4" fill="'+INK+'"/><circle cx="150" cy="474" r="3.5" fill="'+INK+'"/>';
   const on=' font-weight="700" fill="#a3231c"', st=(o)=>o?"open":"closed", s2=(o)=>o?on:undefined;
-  g+=txt(212,58,"Handle")+txt(102,112,"Pump plunger","end")+txt(440,112,"Ram")+txt(440,130,"(lifting cylinder)");
-  g+=txt(154,254,"Inlet check valve:")+txt(154,272,st(fIn),"start",s2(fIn));
-  g+=txt(266,146,"Delivery check valve:","middle")+txt(266,164,st(fOut||fOv),"middle",s2(fOut||fOv));
-  g+=txt(448,292,"Release valve:","end")+txt(448,310,st(sim.releaseOpen),"end",s2(sim.releaseOpen));
-  g+=txt(590,292,"Overload")+txt(590,310,"relief valve:")+txt(590,328,st(fOv),"start",s2(fOv));
-  g+=txt(130,356,"Reservoir","middle")+txt(515,356,"Same reservoir","middle");
-  g+=txt(215,398,"Pressure under the ram: "+U.press(sim.hpP),"start",' font-weight="700" fill="'+INK+'"');
+  g+=txt(518,370,"Handle")+txt(474,408,"Pump plunger")+txt(282,374,"Ram")+txt(282,392,"(lifting cylinder)");
+  g+=txt(468,500,"Inlet check valve:")+txt(468,518,st(fIn),"start",s2(fIn));
+  g+=txt(347,418,"Delivery","middle")+txt(347,436,"check valve:","middle")+txt(347,454,st(fOut||fOv),"middle",s2(fOut||fOv));
+  g+=txt(316,508,"Release valve:")+txt(316,526,st(sim.releaseOpen),"start",s2(sim.releaseOpen));
+  g+=txt(106,490,"Overload","end")+txt(106,508,"relief valve:","end")+txt(106,526,st(fOv),"end",s2(fOv));
+  g+=txt(150,563,"Reservoir","middle")+txt(285,563,"Reservoir","middle")+txt(442,563,"Reservoir","middle");
+  g+=txt(400,130,"Pressure under the ram:")+txt(400,152,U.press(sim.hpP),"start",' font-weight="700" fill="'+INK+'"');
   CKT.innerHTML=g+'</g>';
 }
 
