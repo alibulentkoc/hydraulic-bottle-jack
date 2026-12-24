@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydraulic Bottle Jack in 3D: parts, disassembly and reassembly</title>
+<meta name="description" content="A 3D model of a hydraulic bottle jack with all its parts. Turn it, cut it open, take it apart and put it together again.">
+<style>
+  :root{--bg:#14181c;--card:#1c2227;--rule:#333c44;--ink:#e6ebef;--dim:#a9b4bd;--go:#2fd98a;--pick:#6db3f2;--stop:#d9534f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;padding:10px 16px 8px}
+  h1{font-size:19px;margin:0 16px 0 0}
+  header p{margin:0;color:var(--dim)}
+  a{color:var(--pick)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100vh - 50px);min-height:520px;border-top:1px solid var(--rule)}
+  .left{display:flex;flex-direction:column;min-width:0;min-height:0}
+  #stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f7f9fa 0%,#dde3e8 60%,#c2cad1 100%)}
+  #view{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #lead{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+  #lead line{stroke:#1b2023;stroke-width:1}
+  .tag{position:absolute;left:0;top:0;pointer-events:none;background:#ffffff;color:#1b2023;border:1px solid #1b2023;border-radius:3px;font-size:12px;line-height:20px;padding:0 7px;white-space:nowrap}
+  #load{position:absolute;left:0;right:0;top:44%;text-align:center;color:#1b2023;font-size:16px;padding:0 20px}
+  .views{position:absolute;right:8px;top:8px}
+  .views button{background:rgba(255,255,255,.88);color:#1b2023;border-color:#8d979f;padding:3px 9px;font-size:12px;margin:0 0 0 4px}
+  #oilKey{position:absolute;left:10px;top:10px;margin:0;background:rgba(255,255,255,.92);color:#1b2023;padding:6px 10px;border-radius:4px;font-size:12.5px}
+  #oilKey i{display:inline-block;width:12px;height:12px;margin:0 6px 0 0;border:1px solid #1b2023;vertical-align:-1px}
+  button{font:inherit;color:var(--ink);background:#29323a;border:1px solid #48545e;border-radius:4px;padding:7px 12px;cursor:pointer}
+  button:hover{border-color:var(--pick)} button:disabled{opacity:.42;cursor:default}
+  button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--pick);outline-offset:2px}
+  button[aria-pressed=true]{background:#1d5f9e;border-color:var(--pick);color:#fff}
+  .main{background:var(--go);color:#0c2116;border-color:var(--go);font-weight:600}
+  .tools{padding:9px 12px 10px;border-top:1px solid var(--rule);background:var(--card)}
+  .row{display:flex;flex-wrap:wrap;align-items:center;margin:0 -4px}
+  .row>*{margin:3px 4px}
+  .row label{display:flex;align-items:center;color:var(--dim)} .row label input[type=range]{margin:0 8px;width:150px} .row label input[type=checkbox]{margin:0 6px 0 0}
+  aside{border-left:1px solid var(--rule);background:var(--card);overflow-y:auto;min-height:0}
+  section{padding:12px 14px;border-bottom:1px solid var(--rule)}
+  h2{font-size:16px;margin:0 0 4px} h3{font-size:12.5px;color:var(--dim);margin:12px 0 3px;font-weight:600}
+  section p{margin:0 0 7px} .num,.tool{color:var(--dim)} 
+  #step{min-height:182px} #bar{width:100%;margin:4px 0 8px}
+  #list button{display:block;width:100%;text-align:left;background:none;border-color:transparent;padding:3px 8px;border-radius:3px}
+  #list button:hover{background:#29323a} #list button.step{border-left:3px solid #f5c231} #list button[aria-pressed=true]{background:#1d5f9e} #list button.off{opacity:.45;text-decoration:line-through}
+  .safe{border-left:4px solid var(--stop)}
+  [hidden]{display:none!important}
+  @media (max-width:860px){
+    main{display:block;height:auto;min-height:0} #stage{flex:none;height:56vh;min-height:320px} aside{border-left:0;overflow:visible}
+    header p{font-size:13px} #step{min-height:0} .row label input[type=range]{width:130px} button{padding:9px 12px} #list button{padding:8px} .views button{padding:6px 9px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hydraulic Bottle Jack in 3D</h1>
+  <p>Dr. Ali Bulent Koc, Clemson University &nbsp;|&nbsp; <a href="hydraulic-bottle-jack.html">Section view and circuit</a> &nbsp;|&nbsp; <a href="../index.html">All materials</a></p>
+</header>
+<main>
+  <div class="left">
+    <div id="stage">
+      <canvas id="view" aria-label="3D model of a hydraulic bottle jack. Drag to turn it, scroll or pinch to zoom. The parts list beside the model gives the same information in words."></canvas>
+      <svg id="lead" aria-hidden="true"></svg>
+      <div class="views" role="group" aria-label="View"><button type="button" data-v="32,20">3D</button><button type="button" data-v="0,0">Front</button><button type="button" data-v="0,89.9">Top</button><button type="button" id="bFit">Fit</button></div>
+      <p id="oilKey" hidden><i style="background:#f5c231"></i>Reservoir oil, low pressure<br><i style="background:#2fd98a"></i>Oil from the pump to the ram</p>
+      <div id="load">Building the 3D model...</div>
+    </div>
+    <div class="tools">
+      <div class="row">
+        <button type="button" id="bCut" aria-pressed="false">Cut open</button>
+        <button type="button" id="bOil" aria-pressed="false">Oil passages</button>
+        <button type="button" id="bPump" aria-pressed="false">Work the handle</button>
+        <label>Ram height <input type="range" id="ram" min="0" max="100" step="1" value="0"><span id="ramV">0 mm (0.0 in)</span></label>
+        <label>Explode <input type="range" id="ex" min="0" max="100" value="0"></label>
+      </div>
+      <div class="row" id="cutRow" hidden><button type="button" id="bDir">Cut from the side</button><label>Position of the cut <input type="range" id="cutPos" min="-40" max="55" value="0"></label><span class="num">Balls, springs, pins, screws and the plunger are not cut, as in a section drawing. Parts in front of the cut are hidden.</span></div>
+    </div>
+  </div>
+  <aside>
+    <section id="step">
+      <div class="num" id="sNum"></div>
+      <div aria-live="polite"><h2 id="sTitle"></h2><p id="sText"></p><p class="tool" id="sTool"></p></div>
+      <input type="range" id="bar" min="0" max="17" step="1" value="0" aria-label="Disassembly step">
+      <div class="row"><button type="button" id="bBack">Put back</button><button type="button" id="bNext" class="main">Next part</button></div>
+      <div class="row"><button type="button" id="bPlay">Play disassembly</button><button type="button" id="bRev">Play reassembly</button></div>
+      <div class="row"><label><input type="checkbox" id="mark" checked>Name the parts</label><label><input type="checkbox" id="follow" checked>Camera follows</label></div>
+    </section>
+    <section id="info" hidden>
+      <h2 id="iName"></h2><p id="iFun"></p><p class="num" id="iDim"></p><p class="num" id="iMat"></p>
+      <div class="row"><button type="button" id="bHide">Hide</button><button type="button" id="bOnly">Show only this</button><button type="button" id="bClose">Close</button></div>
+    </section>
+    <section class="safe"><b>Safety:</b> Never work under a load that is held only by a jack. Do not open a jack that carries a load. Follow the instructions of the manufacturer for a real repair.</section>
+    <section>
+      <h2>Parts</h2><p class="num"><span id="count"></span>. Select a part here or in the model.</p>
+      <button type="button" id="bAll">Show all parts</button>
+      <div id="list"></div>
+    </section>
+    <section class="num">This is a representative 2-ton jack. Its main dimensions are the default dimensions of the section view. It is not a copy of one manufacturer's product, and your jack can have a different arrangement of valves and seals. Clearances are enlarged in some places so that the parts can be seen.</section>
+  </aside>
+</main>
+<script>/*BUNDLE*/</script>
+</body>
+</html>

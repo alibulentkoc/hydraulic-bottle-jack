@@ -2,6 +2,9 @@
 
 ## 1.3.0 - not released yet
 
+- New page: the jack in 3D, with 43 parts. It has disassembly and reassembly in
+  17 steps, an exploded view, a section cut, the oil passages, and a description
+  of each part.
 - Simulator: a circuit diagram in the style of ISO 1219-1 stands beside the
   section view. Both are drawn from the same state and move together.
   The ram, handle and pump stand at the same places and heights in both views.
