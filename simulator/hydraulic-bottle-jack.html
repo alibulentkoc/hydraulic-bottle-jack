@@ -1393,8 +1393,8 @@ function updateCircuit(){
   // ram and load
   g+='<rect x="192" y="298" width="80" height="154"'+K+'/><path d="M192,'+n1(yR)+' H272" stroke="'+INK+'" stroke-width="5"/><path d="M232,'+n1(yR)+' V'+n1(yT)+'" stroke="'+INK+'" stroke-width="8"/>';
   if(dims.load>0) g+='<rect x="194" y="'+n1(yT-28)+'" width="76" height="28" fill="#39434a" stroke="'+INK+'" stroke-width="2"/>'+txt(232,n1(yT-9),"Load","middle",' fill="#ffffff"');
-  // release valve: filled = closed
-  g+='<path d="M273,488 h24 l-24,30 h24 z" fill="'+(sim.releaseOpen?"#ffffff":"#57606a")+'" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/><path d="M285,503 H309 M309,494 V512"'+K+'/>';
+  // release valve: a needle valve, drawn as an orifice with a diagonal arrow
+  g+='<path d="M285,486 V520 M271,493 Q285,503 271,513 M299,493 Q285,503 299,513 M266,522 L300,488"'+K+'/><path d="M304,484 l-10,3 l7,7 z" fill="'+INK+'"/>';
   // overload relief valve: the arrow moves in line with the ports when it opens
   const ax=fOv?150:140;
   g+='<rect x="130" y="486" width="40" height="36" fill="#ffffff" stroke="'+INK+'" stroke-width="2"/><path d="M'+ax+',490 V510"'+K+'/><path d="M'+ax+',518 l-5,-10 h10 z" fill="'+INK+'"/>';
